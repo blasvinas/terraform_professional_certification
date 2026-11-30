@@ -35,5 +35,6 @@ Index of the practice projects and their documentation.
 | Section 03 | `for_each` | Demonstrates the `for_each` meta-argument with a set of names and with a map of objects to create EC2 instances keyed by name. | [README.md](section_03/for_each/README.md) |
 | Section 03 | `conditional_expressions` | Demonstrates a conditional expression (`condition ? a : b`) that picks an EC2 instance type based on the environment. | [README.md](section_03/conditional_expressions/README.md) |
 | Section 03 | `for_expressions` | Demonstrates `for` expressions that transform, index, filter and convert a list, and loop over a map. | [README.md](section_03/for_expressions/README.md) |
+| Section 03 | `csvdecode` | Demonstrates reading `servers.csv` with `file()` and `csvdecode()` and creating one EC2 instance per row with `for_each`. | [README.md](section_03/csvdecode/README.md) |
 
 Add each new project README to this table as practice examples are created.
