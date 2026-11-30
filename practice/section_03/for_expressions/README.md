@@ -1,24 +1,30 @@
 # `for` Expressions in Terraform
 
-This example demonstrates how to use a
-[`for` expression](https://developer.hashicorp.com/terraform/language/expressions/for)
-to build a new collection by transforming each element of an existing one.
+This example demonstrates how to use
+[`for` expressions](https://developer.hashicorp.com/terraform/language/expressions/for)
+to build new collections by transforming, filtering and reshaping existing
+ones.
 
 The scenario: a list of environment names is written with inconsistent
-capitalization (`Development`, `STAGE`, `Production`). A `for` expression runs
-`lower()` on every element, producing a clean list:
-`["development", "stage", "production"]`.
+capitalization (`Development`, `STAGE`, `Production`), and a map links each
+environment to an EC2 instance type. Five outputs show the main forms of the
+`for` expression:
+
+| Output               | Input          | Shows how to                                   | Result type |
+| -------------------- | -------------- | ---------------------------------------------- | ----------- |
+| `environments`       | list           | Transform every element                        | List        |
+| `environments_index` | list           | Use the element's index                        | List        |
+| `environments_map`  | list           | Build a map from a list                        | Map         |
+| `non_prod_env`       | list           | Filter elements with `if`                      | List        |
+| `instances`          | map            | Loop over a map's keys and values              | Map         |
 
 ## Files
 
-| File                  | Purpose                                                              |
-| --------------------- | -------------------------------------------------------------------- |
-| `versions.tf`         | Pins the AWS provider (`hashicorp/aws` `6.74.0`).                    |
-| `providers.tf`        | Configures the AWS provider for the `us-east-1` region.              |
-| `variables.tf`        | Declares the `environments` variable of type `list(string)`.         |
-| `terraform.tfvars`    | Sets `environments` to three names with mixed capitalization.        |
-| `outputs.tf`          | Outputs the list converted to lowercase with a `for` expression.     |
-| `.terraform.lock.hcl` | Dependency lock file created by `terraform init`.                    |
+| File               | Purpose                                                                  |
+| ------------------ | ------------------------------------------------------------------------ |
+| `variables.tf`     | Declares the `environments` (list) and `instances` (map) variables.      |
+| `terraform.tfvars` | Sets the three environment names and the instance type per environment.  |
+| `outputs.tf`       | Defines five outputs, each using a different form of `for` expression.   |
 
 ## The Configuration
 
@@ -29,23 +35,26 @@ variable "environments" {
   type        = list(string)
   description = "List of environments"
 }
+
+variable "instances" {
+  type        = map(string)
+  description = "Instance type for each environment"
+}
 ```
 
 ```hcl
 environments = ["Development", "STAGE", "Production"]
+
+instances = {
+  dev   = "t3.micro"
+  stage = "t3.small"
+  prod  = "t3.large"
+}
 ```
 
 Terraform loads `terraform.tfvars` automatically.
 
-### `outputs.tf`
-
-```hcl
-output "environments" {
-  value = [for env in var.environments : lower(env)]
-}
-```
-
-The `for` expression has four parts:
+### The parts of a `for` expression
 
 ```text
 [  for env  in var.environments  :  lower(env)  ]
@@ -56,10 +65,17 @@ The `for` expression has four parts:
 - **`for env`**: a temporary name for the current element.
 - **`in var.environments`**: the collection to loop over.
 - **`: lower(env)`**: the value to produce for each element.
-- **`[ ... ]`**: square brackets produce a **list** (or tuple). Curly braces
-  `{ ... }` would produce a map (or object).
+- **`[ ... ]`** produces a **list**; **`{ ... => ... }`** produces a **map**.
 
-Terraform runs `lower(env)` once for every element:
+### Output 1: `environments`: transform every element
+
+```hcl
+output "environments" {
+  value = [for env in var.environments : lower(env)]
+}
+```
+
+`lower(env)` runs once for every element. The order of the list is kept:
 
 | `env`         | `lower(env)`    |
 | ------------- | --------------- |
@@ -67,14 +83,76 @@ Terraform runs `lower(env)` once for every element:
 | `STAGE`       | `stage`         |
 | `Production`  | `production`    |
 
+### Output 2: `environments_index`: use the index
+
+```hcl
+output "environments_index" {
+  value = [for index, env in var.environments : "${index} = ${lower(env)}"]
+}
+```
+
+With **two names**, the first one is the element's **index** (starting at `0`)
+and the second one is the element. The result is:
+`["0 = development", "1 = stage", "2 = production"]`.
+
+### Output 3: `environments_map`: build a map from a list
+
+```hcl
+output "environments_map" {
+  value = { for env in var.environments : env => lower(env) }
+}
+```
+
+- **Curly braces** with **`key => value`** produce a map.
+- Each element becomes one entry: the original name is the key, and the
+  lowercase name is the value.
+- The map is sorted by key. Uppercase letters sort before lowercase ones, so
+  the order is `Development`, `Production`, `STAGE`.
+
+The result:
+
+```text
+{
+  "Development" = "development"
+  "Production"  = "production"
+  "STAGE"       = "stage"
+}
+```
+
+### Output 4: `non_prod_env`: filter with `if`
+
+```hcl
+output "non_prod_env" {
+  value = [for env in var.environments : env if lower(env) != "production"]
+}
+```
+
+- **`if condition`** at the end keeps only the elements for which the condition
+  is `true`.
+- `lower(env)` is used in the condition, so the check works regardless of
+  capitalization.
+- The **result** is the original `env`, so the capitalization is kept:
+  `["Development", "STAGE"]`.
+
+### Output 5: `instances`: loop over a map
+
+```hcl
+output "instances" {
+  value = { for k, v in var.instances : k => v }
+}
+```
+
+- With a **map** as input, the two names are the **key** (`k`) and the
+  **value** (`v`).
+- `k => v` keeps every key and value as they are, so the result has the same
+  content as `var.instances`. It shows the basic form; changing either side
+  transforms the map (see [step 4](#4-try-other-for-expressions-in-the-console)).
+
 ## Prerequisites
 
 - Terraform installed
-- Network access to the Terraform Registry (for `terraform init`)
 
-No resources are created, so no cloud credentials are needed. The AWS provider
-is declared in `versions.tf` and `providers.tf`, but nothing uses it (see
-[Notes](#notes)).
+No providers, network access, or cloud credentials are required.
 
 ## Step-by-Step Process
 
@@ -90,11 +168,10 @@ terraform init
 terraform apply
 ```
 
-No infrastructure is created; only the output is saved in the state:
+No infrastructure is created; only the outputs are saved in the state. Outputs
+are listed in alphabetical order:
 
 ```text
-Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
-
 Outputs:
 
 environments = [
@@ -102,15 +179,36 @@ environments = [
   "stage",
   "production",
 ]
+environments_index = [
+  "0 = development",
+  "1 = stage",
+  "2 = production",
+]
+environments_map = {
+  "Development" = "development"
+  "Production" = "production"
+  "STAGE" = "stage"
+}
+instances = {
+  "dev" = "t3.micro"
+  "prod" = "t3.large"
+  "stage" = "t3.small"
+}
+non_prod_env = [
+  "Development",
+  "STAGE",
+]
 ```
 
-The order of the input list is kept.
+Notice that the **lists** keep the input order, while the **maps** are sorted
+by key (`dev`, `prod`, `stage`).
 
-### 3. Read the output
+### 3. Read the outputs
 
 ```bash
-terraform output -json environments
-# ["development","stage","production"]
+terraform output non_prod_env
+terraform output -json instances
+# {"dev":"t3.micro","prod":"t3.large","stage":"t3.small"}
 ```
 
 ### 4. Try other `for` expressions in the console
@@ -119,37 +217,26 @@ terraform output -json environments
 terraform console
 ```
 
-#### Produce a list: `[for ... : value]`
+#### More ways to use the map
+
+| Expression                                                    | Result                                                  |
+| ------------------------------------------------------------- | ------------------------------------------------------- |
+| `{ for k, v in var.instances : k => upper(v) }`               | `{dev = "T3.MICRO", prod = "T3.LARGE", stage = "T3.SMALL"}` |
+| `{ for k, v in var.instances : k => v if v != "t3.large" }`   | `{dev = "t3.micro", stage = "t3.small"}`                |
+| `{ for k, v in var.instances : v => k }`                      | `{"t3.large" = "prod", "t3.micro" = "dev", "t3.small" = "stage"}` (keys and values swapped) |
+| `[ for k, v in var.instances : "${k} uses ${v}" ]`            | `["dev uses t3.micro", "prod uses t3.large", "stage uses t3.small"]` |
+| `[ for v in var.instances : v ]`                              | `["t3.micro", "t3.large", "t3.small"]` (one name = the values) |
+
+A `for` expression over a map can produce either a list (`[ ... ]`) or a map
+(`{ ... }`).
+
+#### More ways to use the list
 
 | Expression                                                         | Result                                         |
 | ------------------------------------------------------------------ | ---------------------------------------------- |
 | `[for env in var.environments : upper(env)]`                       | `["DEVELOPMENT", "STAGE", "PRODUCTION"]`       |
-| `[for i, env in var.environments : "${i}: ${lower(env)}"]`         | `["0: development", "1: stage", "2: production"]` |
-| `[for env in var.environments : lower(env) if lower(env) != "stage"]` | `["development", "production"]`             |
-| `toset([for env in var.environments : lower(env)])`                | A set: `["development", "production", "stage"]` |
-
-- **Two names (`i, env`)**: for a list, the first is the **index** and the
-  second is the element.
-- **`if ...`**: keeps only the elements for which the condition is `true`.
-
-#### Produce a map: `{for ... : key => value}`
-
-| Expression                                                         | Result                                         |
-| ------------------------------------------------------------------ | ---------------------------------------------- |
-| `{for env in var.environments : lower(env) => upper(env)}`         | `{development = "DEVELOPMENT", production = "PRODUCTION", stage = "STAGE"}` |
 | `{for env in var.environments : lower(env) => length(env)}`        | `{development = 11, production = 10, stage = 5}` |
-
-- **`key => value`**: each element produces one map entry.
-- The resulting map is sorted by key.
-
-#### Loop over a map
-
-```text
-> [for k, v in {a = 1, b = 2} : "${k}=${v}"]
-["a=1", "b=2"]
-```
-
-For a map, the two names are the **key** and the **value**.
+| `toset([for env in var.environments : lower(env)])`                | A set: `["development", "production", "stage"]` |
 
 #### Duplicate keys and grouping
 
@@ -179,14 +266,15 @@ Exit the console with `exit` or `Ctrl+D`.
 
 ## `for` Expression Syntax Summary
 
-| Form                                           | Result                                |
-| ---------------------------------------------- | ------------------------------------- |
-| `[for x in coll : value]`                      | List                                  |
-| `[for i, x in list : value]`                   | List, with the index `i`              |
-| `[for k, v in map : value]`                    | List, from a map's keys and values    |
-| `{for x in coll : key => value}`               | Map                                   |
-| `{for x in coll : key => value...}`            | Map of lists (groups duplicate keys)  |
-| `[for x in coll : value if condition]`         | List with only matching elements      |
+| Form                                           | Result                                | Used in            |
+| ---------------------------------------------- | ------------------------------------- | ------------------ |
+| `[for x in coll : value]`                      | List                                  | `environments`     |
+| `[for i, x in list : value]`                   | List, with the index `i`              | `environments_index` |
+| `{for x in coll : key => value}`               | Map                                   | `environments_map` |
+| `[for x in coll : value if condition]`         | List with only matching elements      | `non_prod_env`     |
+| `{for k, v in map : key => value}`             | Map, from a map's keys and values     | `instances`        |
+| `[for k, v in map : value]`                    | List, from a map's keys and values    |                    |
+| `{for x in coll : key => value...}`            | Map of lists (groups duplicate keys)  |                    |
 
 ## `for` Expressions vs. `for_each`
 
@@ -198,22 +286,16 @@ They have similar names but different jobs:
 | Where         | Anywhere an expression is allowed      | In a `resource`, `data`, or `module` block |
 | Example       | `[for s in var.x : upper(s)]`          | `for_each = toset(var.x)`                 |
 
-They are often combined, for example
-`for_each = { for s in var.servers : s.name => s }`.
-
-## Notes
-
-- **The AWS provider is not used.** `versions.tf` and `providers.tf` declare the
-  AWS provider, but there are no AWS resources. `terraform init` still
-  downloads it. The two files can be removed; the example works the same
-  without them.
+They are often combined. For example, `var.instances` could create one
+instance per environment with
+`for_each = var.instances` and `instance_type = each.value`.
 
 ## Key Takeaways
 
 - A `for` expression creates a new collection from an existing one.
 - `[ ... ]` produces a list; `{ ... => ... }` produces a map.
-- Use two names (`i, x` or `k, v`) to get the index or key as well as the
-  value.
-- Add `if condition` to filter elements.
+- Over a list, two names give the **index** and the element; over a map, they
+  give the **key** and the value.
+- Add `if condition` at the end to filter elements.
 - Map keys must be unique; add `...` to group values with the same key.
-- The order of a list is kept; maps and sets are sorted.
+- Lists keep their order; maps and sets are sorted.

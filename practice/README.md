@@ -34,6 +34,6 @@ Index of the practice projects and their documentation.
 | Section 03 | `data_type_set` | Demonstrates a `set(string)` input variable that removes duplicate values, returned as an output and used with set functions. | [README.md](section_03/data_type_set/README.md) |
 | Section 03 | `for_each` | Demonstrates the `for_each` meta-argument with a set of names and with a map of objects to create EC2 instances keyed by name. | [README.md](section_03/for_each/README.md) |
 | Section 03 | `conditional_expressions` | Demonstrates a conditional expression (`condition ? a : b`) that picks an EC2 instance type based on the environment. | [README.md](section_03/conditional_expressions/README.md) |
-| Section 03 | `for_expressions` | Demonstrates a `for` expression that converts a list of environment names to lowercase. | [README.md](section_03/for_expressions/README.md) |
+| Section 03 | `for_expressions` | Demonstrates `for` expressions that transform, index, filter and convert a list, and loop over a map. | [README.md](section_03/for_expressions/README.md) |
 
 Add each new project README to this table as practice examples are created.
