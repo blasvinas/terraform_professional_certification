@@ -1,0 +1,34 @@
+{
+  "environment": "production",
+  "vpc_cidr": "10.0.0.0/16",
+  "services": [
+    {
+      "name": "auth-api",
+      "port": 8080,
+      "public": true,
+      "tier": "backend",
+      "tags": ["security", "core"]
+    },
+    {
+      "name": "billing-worker",
+      "port": 9000,
+      "public": false,
+      "tier": "backend",
+      "tags": ["finance", "async"]
+    },
+    {
+      "name": "web-portal",
+      "port": 443,
+      "public": true,
+      "tier": "frontend",
+      "tags": ["ui", "core"]
+    },
+    {
+      "name": "analytics-db",
+      "port": 5432,
+      "public": false,
+      "tier": "database",
+      "tags": ["data", "core"]
+    }
+  ]
+}
