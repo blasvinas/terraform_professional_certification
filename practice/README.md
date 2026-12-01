@@ -38,5 +38,6 @@ Index of the practice projects and their documentation.
 | Section 03 | `csvdecode` | Demonstrates reading `servers.csv` with `file()` and `csvdecode()` and creating one EC2 instance per row with `for_each`. | [README.md](section_03/csvdecode/README.md) |
 | Section 03 | `for_nested_expressions` | Demonstrates a nested `for` expression that combines every element of two lists into a list of lists. | [README.md](section_03/for_nested_expressions/README.md) |
 | Section 03 | `flatten_distinct` | Demonstrates combining a map of lists into one list of unique values with a `for` expression, `flatten()` and `distinct()`. | [README.md](section_03/flatten_distinct/README.md) |
+| Section 03 | `templates` | Demonstrates rendering a `.tftpl` template file with `templatefile()`, a `for` directive and `~` strip markers, and writing the result with `local_file`. | [README.md](section_03/templates/README.md) |
 
 Add each new project README to this table as practice examples are created.
