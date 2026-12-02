@@ -1,0 +1,6 @@
+hostname,role,cpu,ram_gb,is_prod,regions
+app-01,web,4,16,true,us-east-1;us-west-2
+app-02,web,2,8,false,us-east-1
+db-01,database,16,64,true,us-east-1;eu-west-1
+cache-01,redis,2,4,true,us-west-2
+worker-01,batch,8,32,false,us-east-1;us-west-2;ap-south-1
