@@ -41,5 +41,6 @@ Index of the practice projects and their documentation.
 | Section 03 | `templates` | Demonstrates rendering a `.tftpl` template file with `templatefile()`, a `for` directive and `~` strip markers, and writing the result with `local_file`. | [README.md](section_03/templates/README.md) |
 | Section 04 | `terraform_settings` | Demonstrates the `terraform` block: pinning the Terraform CLI with `required_version` and the AWS provider with `required_providers`, plus the dependency lock file. | [README.md](section_04/terraform_settings/README.md) |
 | Section 04 | `terraform_backends` | Demonstrates using a remote backend: storing Terraform state in Amazon S3 with the `s3` backend instead of a local `terraform.tfstate`, including state migration and S3-native locking (`use_lockfile`). | [README.md](section_04/terraform_backends/README.md) |
+| Section 04 | `remote_state_data_source` | Demonstrates querying remote state with the `terraform_remote_state` data source: reading an Elastic IP output from the state stored in S3. | [README.md](section_04/remote_state_data_source/README.md) |
 
 Add each new project README to this table as practice examples are created.
