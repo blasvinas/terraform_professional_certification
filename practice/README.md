@@ -45,5 +45,7 @@ Index of the practice projects and their documentation.
 | Section 04 | `tests` | Demonstrates testing a configuration with `terraform test`: a `.tftest.hcl` file with a `plan` run block and an `assert` on an S3 bucket name length. | [README.md](section_04/tests/README.md) |
 | Section 05 | `modules/ec2` | A reusable module that creates an EC2 instance from `ami`, `instance_type` and `instance_name` inputs and outputs its public IP. | [README.md](section_05/modules/ec2/README.md) |
 | Section 05 | `using_ec2_module` | Demonstrates calling the local `modules/ec2` module from a root module with a relative `source`, passing inputs and re-exporting its `public_ip` output. | [README.md](section_05/using_ec2_module/README.md) |
+| Section 05 | `modules/s3` | A reusable module that creates an S3 bucket from a `bucket_name` input and outputs its regional domain name. | [README.md](section_05/modules/s3/README.md) |
+| Section 05 | `refactor_s3_to_module` | Demonstrates moving an existing S3 bucket from a root module resource into the `modules/s3` module with a `moved` block, without destroying and recreating it. | [README.md](section_05/refactor_s3_to_module/README.md) |
 
 Add each new project README to this table as practice examples are created.
