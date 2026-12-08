@@ -43,5 +43,7 @@ Index of the practice projects and their documentation.
 | Section 04 | `terraform_backends` | Demonstrates using a remote backend: storing Terraform state in Amazon S3 with the `s3` backend instead of a local `terraform.tfstate`, including state migration and S3-native locking (`use_lockfile`). | [README.md](section_04/terraform_backends/README.md) |
 | Section 04 | `remote_state_data_source` | Demonstrates querying remote state with the `terraform_remote_state` data source: reading an Elastic IP output from the state stored in S3. | [README.md](section_04/remote_state_data_source/README.md) |
 | Section 04 | `tests` | Demonstrates testing a configuration with `terraform test`: a `.tftest.hcl` file with a `plan` run block and an `assert` on an S3 bucket name length. | [README.md](section_04/tests/README.md) |
+| Section 05 | `modules/ec2` | A reusable module that creates an EC2 instance from `ami`, `instance_type` and `instance_name` inputs and outputs its public IP. | [README.md](section_05/modules/ec2/README.md) |
+| Section 05 | `using_ec2_module` | Demonstrates calling the local `modules/ec2` module from a root module with a relative `source`, passing inputs and re-exporting its `public_ip` output. | [README.md](section_05/using_ec2_module/README.md) |
 
 Add each new project README to this table as practice examples are created.
