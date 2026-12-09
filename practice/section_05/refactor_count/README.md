@@ -205,7 +205,7 @@ Both instances are billed while they run, so destroy them when done.
   `count` shifts the following indexes, and Terraform replaces those instances.
   When instances have distinct identities (names, settings), `for_each` with a
   map or set is usually safer. Refactoring to `for_each` works the same way,
-  with string keys:
+  with string keys (see [`refactor_for_each`](../refactor_for_each/README.md)):
 
   ```hcl
   moved {

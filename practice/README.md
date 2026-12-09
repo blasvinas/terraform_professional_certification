@@ -49,5 +49,6 @@ Index of the practice projects and their documentation.
 | Section 05 | `refactor_s3_to_module` | Demonstrates moving an existing S3 bucket from a root module resource into the `modules/s3` module with a `moved` block, without destroying and recreating it. | [README.md](section_05/refactor_s3_to_module/README.md) |
 | Section 05 | `multiple_providers` | Demonstrates multiple `aws` provider configurations with `alias` and passing them to a module with `providers` and `configuration_aliases`, creating security groups in two regions. | [README.md](section_05/multiple_providers/README.md) |
 | Section 05 | `refactor_count` | Demonstrates replacing two `aws_instance` blocks with one `count` block, using `moved` blocks to keep the existing instances instead of recreating them. | [README.md](section_05/refactor_count/README.md) |
+| Section 05 | `refactor_for_each` | Demonstrates replacing two `aws_instance` blocks with one `for_each` block over a map variable, using `moved` blocks to keep the existing instances under their map keys. | [README.md](section_05/refactor_for_each/README.md) |
 
 Add each new project README to this table as practice examples are created.
