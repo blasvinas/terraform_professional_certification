@@ -50,5 +50,6 @@ Index of the practice projects and their documentation.
 | Section 05 | `multiple_providers` | Demonstrates multiple `aws` provider configurations with `alias` and passing them to a module with `providers` and `configuration_aliases`, creating security groups in two regions. | [README.md](section_05/multiple_providers/README.md) |
 | Section 05 | `refactor_count` | Demonstrates replacing two `aws_instance` blocks with one `count` block, using `moved` blocks to keep the existing instances instead of recreating them. | [README.md](section_05/refactor_count/README.md) |
 | Section 05 | `refactor_for_each` | Demonstrates replacing two `aws_instance` blocks with one `for_each` block over a map variable, using `moved` blocks to keep the existing instances under their map keys. | [README.md](section_05/refactor_for_each/README.md) |
+| Section 05 | `one_to_modules` | Demonstrates refactoring an IAM user and a security group from root module resources into the local `user` and `sg` modules with `moved` blocks, without recreating them. | [README.md](section_05/one_to_modules/README.md) |
 
 Add each new project README to this table as practice examples are created.
