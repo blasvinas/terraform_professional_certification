@@ -51,5 +51,6 @@ Index of the practice projects and their documentation.
 | Section 05 | `refactor_count` | Demonstrates replacing two `aws_instance` blocks with one `count` block, using `moved` blocks to keep the existing instances instead of recreating them. | [README.md](section_05/refactor_count/README.md) |
 | Section 05 | `refactor_for_each` | Demonstrates replacing two `aws_instance` blocks with one `for_each` block over a map variable, using `moved` blocks to keep the existing instances under their map keys. | [README.md](section_05/refactor_for_each/README.md) |
 | Section 05 | `one_to_modules` | Demonstrates refactoring an IAM user and a security group from root module resources into the local `user` and `sg` modules with `moved` blocks, without recreating them. | [README.md](section_05/one_to_modules/README.md) |
+| Section 06 | `provider_config_credentials` | Demonstrates configuring the `aws` provider to read region and credentials from custom AWS shared files with `shared_config_files` and `shared_credentials_files`, creating a security group. | [README.md](section_06/provider_config_credentials/README.md) |
 
 Add each new project README to this table as practice examples are created.
