@@ -53,5 +53,6 @@ Index of the practice projects and their documentation.
 | Section 05 | `one_to_modules` | Demonstrates refactoring an IAM user and a security group from root module resources into the local `user` and `sg` modules with `moved` blocks, without recreating them. | [README.md](section_05/one_to_modules/README.md) |
 | Section 06 | `provider_config_credentials` | Demonstrates configuring the `aws` provider to read region and credentials from custom AWS shared files with `shared_config_files` and `shared_credentials_files`, creating a security group. | [README.md](section_06/provider_config_credentials/README.md) |
 | Section 06 | `profiles` | Demonstrates selecting a named AWS profile with the provider `profile` argument, including AWS CLI commands to create and check the profile, so the security group uses the profile's credentials and region. | [README.md](section_06/profiles/README.md) |
+| Section 06 | `multiple_providers` | Demonstrates several `aws` provider configurations in one root module with `alias`, creating security groups in two regions with `provider = aws.<ALIAS>`. | [README.md](section_06/multiple_providers/README.md) |
 
 Add each new project README to this table as practice examples are created.
