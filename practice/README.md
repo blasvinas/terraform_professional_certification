@@ -55,5 +55,6 @@ Index of the practice projects and their documentation.
 | Section 06 | `profiles` | Demonstrates selecting a named AWS profile with the provider `profile` argument, including AWS CLI commands to create and check the profile, so the security group uses the profile's credentials and region. | [README.md](section_06/profiles/README.md) |
 | Section 06 | `multiple_providers` | Demonstrates several `aws` provider configurations in one root module with `alias`, creating security groups in two regions with `provider = aws.<ALIAS>`. | [README.md](section_06/multiple_providers/README.md) |
 | Section 06 | `default_tags` | Demonstrates the `aws` provider `default_tags` block, which tags every taggable resource, and how a resource `tags` value overrides a default tag with the same key (`tags` vs `tags_all`). | [README.md](section_06/default_tags/README.md) |
+| Section 06 | `assume_role` | Demonstrates the `aws` provider `assume_role` block: a low-privilege user profile assumes an IAM role to create a security group, with AWS CLI steps to create the role, allow the user to assume it, and configure the CLI profile. | [README.md](section_06/assume_role/README.md) |
 
 Add each new project README to this table as practice examples are created.
