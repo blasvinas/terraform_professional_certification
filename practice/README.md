@@ -58,5 +58,6 @@ Index of the practice projects and their documentation.
 | Section 06 | `assume_role` | Demonstrates the `aws` provider `assume_role` block: a low-privilege user profile assumes an IAM role to create a security group, with AWS CLI steps to create the role, allow the user to assume it, and configure the CLI profile. | [README.md](section_06/assume_role/README.md) |
 | Section 07 | `hcp-test-cli` | Demonstrates the HCP Terraform CLI-driven workflow: a `cloud` block maps the configuration to the `test-cli` workspace, `terraform login` authenticates, and plan/apply run remotely with AWS credentials from a variable set. | [README.md](section_07/hcp-test-cli/README.md) |
 | Section 08 | `data_source_caller_identity` | Demonstrates the `aws_caller_identity` data source, which returns the account ID, ARN and user ID of the credentials the `aws` provider uses, shown as an output. | [README.md](section_08/data_source_caller_identity/README.md) |
+| Section 08 | `data_source_subnet_subnets` | Demonstrates the `aws_subnets` data source to find subnet IDs by tag filter, and the `aws_subnet` data source to read all attributes of the first match. | [README.md](section_08/data_source_subnet_subnets/README.md) |
 
 Add each new project README to this table as practice examples are created.
