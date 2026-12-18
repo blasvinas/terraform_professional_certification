@@ -60,5 +60,6 @@ Index of the practice projects and their documentation.
 | Section 08 | `data_source_caller_identity` | Demonstrates the `aws_caller_identity` data source, which returns the account ID, ARN and user ID of the credentials the `aws` provider uses, shown as an output. | [README.md](section_08/data_source_caller_identity/README.md) |
 | Section 08 | `data_source_subnet_subnets` | Demonstrates the `aws_subnets` data source to find subnet IDs by tag filter, and the `aws_subnet` data source to read all attributes of the first match. | [README.md](section_08/data_source_subnet_subnets/README.md) |
 | Section 08 | `iam_user` | Demonstrates creating an IAM user with a generated console password (`aws_iam_user_login_profile`) and an access key (`aws_iam_access_key`), and how their sensitive values appear in plans, outputs and the state. | [README.md](section_08/iam_user/README.md) |
+| Section 08 | `roles_policies` | Demonstrates creating customer managed IAM policies with `jsonencode()` and with the `aws_iam_policy_document` data source, an IAM role with an EC2 trust policy, and attaching a policy to a user and to a role. | [README.md](section_08/roles_policies/README.md) |
 
 Add each new project README to this table as practice examples are created.
