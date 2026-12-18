@@ -62,5 +62,6 @@ Index of the practice projects and their documentation.
 | Section 08 | `iam_user` | Demonstrates creating an IAM user with a generated console password (`aws_iam_user_login_profile`) and an access key (`aws_iam_access_key`), and how their sensitive values appear in plans, outputs and the state. | [README.md](section_08/iam_user/README.md) |
 | Section 08 | `roles_policies` | Demonstrates creating customer managed IAM policies with `jsonencode()` and with the `aws_iam_policy_document` data source, an IAM role with an EC2 trust policy, and attaching a policy to a user and to a role. | [README.md](section_08/roles_policies/README.md) |
 | Section 08 | `launch_template` | Demonstrates creating a versioned EC2 launch template with `aws_launch_template` from variables (name, instance type, AMI), and how to use it with instances and Auto Scaling groups. | [README.md](section_08/launch_template/README.md) |
+| Section 08 | `autoscaling_group` | Demonstrates an EC2 Auto Scaling group (`aws_autoscaling_group`) that launches instances from a launch template across two availability zones, with min, desired and max capacity. | [README.md](section_08/autoscaling_group/README.md) |
 
 Add each new project README to this table as practice examples are created.
